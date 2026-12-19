@@ -70,7 +70,7 @@ export default function DashboardLayout({ children }) {
             </svg>
           </label>
           <span className="text-lg font-bold">
-            <span className="text-primary">Life</span>Drop
+            <span className="text-primary">Hemo</span>ra
           </span>
         </div>
 
@@ -81,7 +81,7 @@ export default function DashboardLayout({ children }) {
         <label htmlFor="dash-drawer" aria-label="Close menu" className="drawer-overlay" />
         <aside className="w-72 min-h-full bg-base-200 border-r border-base-300 p-4 flex flex-col gap-4">
           <Link href="/" className="text-2xl font-bold px-2">
-            <span className="text-primary">Life</span>Drop
+            <span className="text-primary">Hemo</span>ra
           </Link>
 
           <div className="glass rounded-box p-3 flex items-center gap-3">

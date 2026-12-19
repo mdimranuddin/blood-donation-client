@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "LifeDrop | Blood Donation",
+  title: "HEMORA | Blood Donation",
   description: "Connect blood donors with people in need.",
 };
 

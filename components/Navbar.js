@@ -43,7 +43,7 @@ export default function Navbar() {
             </ul>
           </div>
           <Link href="/" className="text-xl font-bold">
-            <span className="text-primary">Life</span>Drop
+            <span className="text-primary">Hemo</span>ra
           </Link>
         </div>
 
