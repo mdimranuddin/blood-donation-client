@@ -2,6 +2,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import NavbarGate from "@/components/NavbarGate";
 import Chatbot from "@/components/Chatbot";
+import Footer from "@/components/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,6 +28,7 @@ export default function RootLayout({ children }) {
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <NavbarGate />
         {children}
+        <Footer />
         <Chatbot />
       </body>
     </html>
