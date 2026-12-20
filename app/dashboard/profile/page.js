@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { authClient } from "@/lib/auth-client";
+import Avatar from "@/components/Avatar";
 import districts from "@/data/districts.json";
 import upazilas from "@/data/upazilas.json";
 
@@ -128,7 +129,7 @@ export default function ProfilePage() {
         <div className="flex items-center gap-4">
           <div className="avatar">
             <div className="w-20 rounded-full ring ring-primary ring-offset-2 ring-offset-base-100">
-              <img src={user.image || "https://placehold.co/80x80?text=U"} alt={user.name} />
+              <Avatar user={user} />
             </div>
           </div>
           {editing && (

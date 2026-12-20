@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
+import Avatar from "@/components/Avatar";
 
 export default function Navbar() {
   const router = useRouter();
@@ -58,7 +59,7 @@ export default function Navbar() {
             <div className="dropdown dropdown-end">
               <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar">
                 <div className="w-10 rounded-full ring ring-primary ring-offset-2 ring-offset-base-100">
-                  <img src={user.image || "https://placehold.co/80x80?text=U"} alt={user.name} />
+                  <Avatar user={user} />
                 </div>
               </div>
               <ul tabIndex={0} className="menu menu-sm dropdown-content bg-base-200 rounded-box z-10 mt-3 w-48 p-2 shadow">

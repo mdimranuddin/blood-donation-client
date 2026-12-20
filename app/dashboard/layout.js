@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
+import Avatar from "@/components/Avatar";
 
 const menus = {
   donor: [
@@ -87,7 +88,7 @@ export default function DashboardLayout({ children }) {
           <div className="glass rounded-box p-3 flex items-center gap-3">
             <div className="avatar">
               <div className="w-11 rounded-full ring ring-primary ring-offset-2 ring-offset-base-200">
-                <img src={user.image || "https://placehold.co/80x80?text=U"} alt={user.name} />
+                <Avatar user={user} />
               </div>
             </div>
             <div className="min-w-0">
