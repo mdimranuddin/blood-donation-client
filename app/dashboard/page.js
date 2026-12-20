@@ -82,7 +82,7 @@ export default function DashboardHome() {
       {isStaff && stats && (
         <section className="grid gap-4 md:grid-cols-3">
           <StatCard title="Total users" value={stats.totalUsers} icon={usersIcon} />
-          <StatCard title="Total funding" value={`৳${stats.totalFunding}`} icon={fundIcon} />
+          <StatCard title="Total funding" value={`$${stats.totalFunding}`} icon={fundIcon} />
           <StatCard title="Total donation requests" value={stats.totalRequests} icon={requestIcon} />
         </section>
       )}
