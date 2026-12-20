@@ -5,6 +5,7 @@ import Link from "next/link";
 import { authClient } from "@/lib/auth-client";
 import { apiFetch } from "@/lib/api";
 import RequestTable from "@/components/RequestTable";
+import RequestChart from "@/components/RequestChart";
 
 function StatCard({ title, value, icon }) {
   return (
@@ -86,6 +87,8 @@ export default function DashboardHome() {
           <StatCard title="Total donation requests" value={stats.totalRequests} icon={requestIcon} />
         </section>
       )}
+
+      {isStaff && <RequestChart />}
 
       {!isStaff && requests && requests.length > 0 && (
         <section className="glass rounded-box p-6 md:p-8">
