@@ -42,24 +42,25 @@ export default function RegisterPage() {
 
     setLoading(true);
     try {
-      const imgData = new FormData();
-      imgData.append("image", avatarFile);
-      const imgRes = await fetch(
-        `https://api.imgbb.com/1/upload?key=${process.env.NEXT_PUBLIC_IMGBB_KEY}`,
-        { method: "POST", body: imgData }
-      );
-      const imgJson = await imgRes.json();
-      if (!imgJson.success) {
-        setError("Avatar upload failed. Try another image.");
-        setLoading(false);
-        return;
+      let imageUrl = "";
+      try {
+        const imgData = new FormData();
+        imgData.append("image", avatarFile);
+        const imgRes = await fetch(
+          `https://api.imgbb.com/1/upload?key=${process.env.NEXT_PUBLIC_IMGBB_KEY}`,
+          { method: "POST", body: imgData }
+        );
+        const imgJson = await imgRes.json();
+        if (imgJson.success) imageUrl = imgJson.data.url;
+      } catch (uploadError) {
+        imageUrl = "";
       }
 
       const { error: signUpError } = await authClient.signUp.email({
         name,
         email,
         password,
-        image: imgJson.data.url,
+        image: imageUrl,
         bloodGroup,
         district,
         upazila,

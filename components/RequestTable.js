@@ -11,7 +11,7 @@ const statusStyle = {
   canceled: "badge-error",
 };
 
-export default function RequestTable({ requests, canEdit = true, canChangeStatus = true, onChanged }) {
+export default function RequestTable({ requests, canEdit = true, canChangeStatus = true, canView = true, onChanged }) {
   const [deleteId, setDeleteId] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -106,9 +106,11 @@ export default function RequestTable({ requests, canEdit = true, canChangeStatus
                         </button>
                       </>
                     )}
-                    <Link href={`/donation-requests/${r._id}`} className="btn btn-primary btn-xs">
-                      View
-                    </Link>
+                    {canView && (
+                      <Link href={`/donation-requests/${r._id}`} className="btn btn-primary btn-xs">
+                        View
+                      </Link>
+                    )}
                   </div>
                 </td>
               </tr>
