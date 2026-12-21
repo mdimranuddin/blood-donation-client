@@ -19,7 +19,7 @@ export default function Hero() {
         <path
           className="pulse-path"
           pathLength="100"
-          d="M0 40 L420 40 L450 40 L470 8 L495 72 L520 24 L540 40 L1200 40"
+          d="M0 40 L525 40 L555 40 L575 8 L600 72 L625 24 L645 40 L1200 40"
           fill="none"
           stroke="#ff2d4f"
           strokeWidth="2"
