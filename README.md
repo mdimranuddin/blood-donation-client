@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# HEMORA - Blood Donation Application (Client)
 
-## Getting Started
+**Every connection can save a life.**
 
-First, run the development server:
+HEMORA is a blood donation platform for Bangladesh. It connects blood donors with people who need blood, and helps volunteers and admins manage requests, users and funding.
+
+## Live URL
+
+Coming soon
+
+Server repository: https://github.com/mdimranuddin/blood-donation-server
+
+## Key Features
+
+- Registration and login with BetterAuth (email and password), avatar upload via ImgBB
+- Three roles: **Donor**, **Volunteer** and **Admin**, with role-based access
+- JWT-protected private APIs
+- Responsive dashboard with sidebar for every role
+- Donors: create, edit, delete and track blood requests (filter and pagination), donate to pending requests
+- Admin: manage all users (block, unblock, make volunteer, make admin), manage all requests, dashboard statistics and daily, weekly, monthly request charts
+- Volunteer: view and filter all requests, update donation status only
+- Public pending requests page, request details (private) and donor search by blood group, district and upazila
+- Funding page with Stripe checkout (test mode)
+- AI-powered blood donation chatbot (Gemini)
+- Bangladesh districts and upazilas data
+- Dark "Pulse" theme, fully responsive
+
+## Tech Stack
+
+Next.js (App Router), DaisyUI, Tailwind CSS, BetterAuth with MongoDB adapter, Express.js, MongoDB, Stripe, Gemini API.
+
+## npm Packages Used (Client)
+
+- `better-auth`
+- `daisyui`
+- `framer-motion`
+- `mongodb`
+- `next`
+- `react`
+- `react-dom`
+
+## Run Locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Create a `.env.local` file with:
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+MONGODB_URI=
+BETTER_AUTH_SECRET=
+BETTER_AUTH_URL=http://localhost:3000
+NEXT_PUBLIC_API_URL=http://localhost:5000
+NEXT_PUBLIC_IMGBB_KEY=
+```
