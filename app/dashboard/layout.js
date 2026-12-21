@@ -75,7 +75,7 @@ export default function DashboardLayout({ children }) {
           </span>
         </div>
 
-        <div className="flex-1 p-4 md:p-8">{children}</div>
+        <div className="flex-1 p-4 pb-28 md:p-8 md:pb-8">{children}</div>
       </div>
 
       <div className="drawer-side z-40">

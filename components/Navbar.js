@@ -30,7 +30,7 @@ export default function Navbar() {
   );
 
   return (
-    <header className="sticky top-0 z-50 glass">
+    <header className="sticky top-0 z-50 glass" style={{ background: "rgba(11, 11, 16, 0.92)" }}>
       <div className="navbar max-w-[1800px] mx-auto px-6 lg:px-10">
         <div className="navbar-start">
           <div className="dropdown">

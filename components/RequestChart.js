@@ -74,7 +74,7 @@ export default function RequestChart() {
           </div>
           <div className="flex gap-2 mt-2 min-w-[420px]">
             {points.map((p) => (
-              <span key={p.label} className="flex-1 text-center text-[10px] opacity-60">
+              <span key={p.label} className="flex-1 text-center text-[10px] opacity-60 whitespace-nowrap">
                 {p.label}
               </span>
             ))}
