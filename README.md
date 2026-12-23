@@ -105,28 +105,34 @@ Funding runs in Stripe test mode. Use card `4242 4242 4242 4242`, any future exp
 ## 🔑 Environment Variables
 
 Create a `.env.local` file (values are never committed):
+
+~~~
 MONGODB_URI=
 BETTER_AUTH_SECRET=
 BETTER_AUTH_URL=http://localhost:3000
 NEXT_PUBLIC_API_URL=http://localhost:5000
 NEXT_PUBLIC_IMGBB_KEY=
+~~~
 
 ## 🚀 Run Locally
 
-```bash
+~~~bash
 git clone https://github.com/mdimranuddin/blood-donation-client.git
 cd blood-donation-client
 npm install
 npm run dev
-```
+~~~
 
 The server must be running too: see the [server repository](https://github.com/mdimranuddin/blood-donation-server).
 
 ## 🗂️ Project Structure
-app/ pages and routes (home, auth, dashboard, funding, search)
-components/ navbar, hero, chatbot, tables, charts, footer
-lib/ auth setup and API helper
-data/ Bangladesh districts and upazilas
+
+~~~
+app/          pages and routes (home, auth, dashboard, funding, search)
+components/   navbar, hero, chatbot, tables, charts, footer
+lib/          auth setup and API helper
+data/         Bangladesh districts and upazilas
+~~~
 
 ## 👨‍💻 Author
 
