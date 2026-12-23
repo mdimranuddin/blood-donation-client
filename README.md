@@ -1,57 +1,133 @@
-# HEMORA - Blood Donation Application (Client)
+# 🩸 HEMORA — Blood Donation Application (Client)
 
-**Every connection can save a life.**
+> **Every connection can save a life.**
 
-HEMORA is a blood donation platform for Bangladesh. It connects blood donors with people who need blood, and helps volunteers and admins manage requests, users and funding.
+![Next.js](https://img.shields.io/badge/Next.js-App%20Router-black?logo=nextdotjs)
+![DaisyUI](https://img.shields.io/badge/DaisyUI-Tailwind-5A0EF8)
+![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb&logoColor=white)
+![Stripe](https://img.shields.io/badge/Stripe-Test%20Mode-635BFF?logo=stripe&logoColor=white)
 
-## Live URL
+## 🌐 Live Links
 
-https://blood-donation-client-eta.vercel.app
+| | Link |
+|---|---|
+| 🚀 Live Site | https://blood-donation-client-eta.vercel.app |
+| 🖥️ Client Repository | https://github.com/mdimranuddin/blood-donation-client |
+| ⚙️ Server Repository | https://github.com/mdimranuddin/blood-donation-server |
+| 🔌 Server API | https://blood-donation-server-black-three.vercel.app |
 
-Server repository: https://github.com/mdimranuddin/blood-donation-server
+## 🎯 Purpose
 
-## Key Features
+HEMORA is a blood donation platform for Bangladesh. It connects blood donors with people who need blood, and helps volunteers and admins manage requests, users and funding. The goal is to make finding and responding to a blood request fast, clear and trustworthy.
 
-- Registration and login with BetterAuth (email and password), avatar upload via ImgBB
-- Three roles: **Donor**, **Volunteer** and **Admin**, with role-based access
-- JWT-protected private APIs
-- Responsive dashboard with sidebar for every role
-- Donors: create, edit, delete and track blood requests (filter and pagination), donate to pending requests
-- Admin: manage all users (block, unblock, make volunteer, make admin), manage all requests, dashboard statistics and daily, weekly, monthly request charts
-- Volunteer: view and filter all requests, update donation status only
-- Public pending requests page, request details (private) and donor search by blood group, district and upazila
-- Funding page with Stripe checkout (test mode)
-- AI-powered blood donation chatbot (Gemini)
-- Bangladesh districts and upazilas data
-- Dark "Pulse" theme, fully responsive
+## ✨ Key Features
 
-## Tech Stack
+### 🔐 Authentication and Security
+- Registration with name, email, avatar (ImgBB), blood group, district and upazila
+- Login with BetterAuth (email and password)
+- **JWT-protected private APIs** and **role-based access control**
+- Blocked users cannot create donation requests
+- Private routes stay accessible after a page reload
 
-Next.js (App Router), DaisyUI, Tailwind CSS, BetterAuth with MongoDB adapter, Express.js, MongoDB, Stripe, Gemini API.
+### 🩸 Donor
+- Create, edit and delete blood donation requests
+- Track requests with status filter and pagination
+- Mark an in-progress request as **Done** or **Canceled**
+- Donate to a pending request from the request details page
+- Editable profile (email stays read-only)
 
-## npm Packages Used (Client)
+### 🤝 Volunteer
+- View and filter all donation requests
+- Update donation status only (no other admin actions)
 
-- `better-auth`
-- `daisyui`
-- `framer-motion`
-- `mongodb`
-- `next`
-- `react`
-- `react-dom`
+### 🛡️ Admin
+- Dashboard statistics: total users, total funding, total requests
+- Daily, weekly and monthly request charts
+- Manage users: block, unblock, make volunteer, make admin
+- View and manage every donation request
 
-## Run Locally
+### 🌍 Public Pages
+- Home page with hero banner, how it works, blood group compatibility, contact form and footer
+- Pending blood requests (request details are private)
+- 🔎 **Donor search** by blood group, district and upazila
 
-```bash
-npm install
-npm run dev
-```
+### 💳 Funding
+- Stripe checkout (test mode) with server-side payment verification
+- Funding table with donor name, amount and date
 
-Create a `.env.local` file with:
+### 🤖 AI Chatbot
+- Floating assistant (Gemini) for blood donation questions: eligibility, preparation, process and aftercare
+- Always reminds users to consult a healthcare professional
 
-```
+### 🎨 UI and UX
+- Dark "Pulse" theme with a heartbeat banner
+- Fully responsive: mobile, tablet and desktop
+- Dashboard with sidebar for every role
+
+## 👥 User Roles
+
+| Role | Access |
+|---|---|
+| 🩸 Donor | Register, request blood, manage own requests, donate, edit profile |
+| 🤝 Volunteer | View and filter all requests, update donation status |
+| 🛡️ Admin | Everything: users, all requests, statistics, charts |
+
+> New users start as **Donor** (active). Admin credentials are provided with the assignment submission.
+
+## 🛠️ Tech Stack
+
+| Area | Technology |
+|---|---|
+| Frontend | Next.js (App Router), DaisyUI, Tailwind CSS, Framer Motion |
+| Auth | BetterAuth, MongoDB adapter, JWT |
+| Backend | Express.js (separate repository) |
+| Database | MongoDB Atlas |
+| Payment | Stripe (test mode) |
+| AI | Google Gemini API |
+| Hosting | Vercel |
+
+## 📦 npm Packages Used
+
+| Package | Purpose |
+|---|---|
+| `better-auth` | Authentication (email and password, sessions, JWT) |
+| `daisyui` | UI component library for Tailwind CSS |
+| `framer-motion` | Animations |
+| `mongodb` | MongoDB driver used by the auth adapter |
+| `next` | React framework (App Router) |
+| `react` | UI library |
+| `react-dom` | React renderer for the web |
+
+## 💳 Test Payment
+
+Funding runs in Stripe test mode. Use card `4242 4242 4242 4242`, any future expiry date and any 3-digit CVC. Choose the **USD** option on the checkout page.
+
+## 🔑 Environment Variables
+
+Create a `.env.local` file (values are never committed):
 MONGODB_URI=
 BETTER_AUTH_SECRET=
 BETTER_AUTH_URL=http://localhost:3000
 NEXT_PUBLIC_API_URL=http://localhost:5000
 NEXT_PUBLIC_IMGBB_KEY=
+
+## 🚀 Run Locally
+
+```bash
+git clone https://github.com/mdimranuddin/blood-donation-client.git
+cd blood-donation-client
+npm install
+npm run dev
 ```
+
+The server must be running too: see the [server repository](https://github.com/mdimranuddin/blood-donation-server).
+
+## 🗂️ Project Structure
+app/ pages and routes (home, auth, dashboard, funding, search)
+components/ navbar, hero, chatbot, tables, charts, footer
+lib/ auth setup and API helper
+data/ Bangladesh districts and upazilas
+
+## 👨‍💻 Author
+
+**Mohammad Imran Uddin** · GitHub: [@mdimranuddin](https://github.com/mdimranuddin)
