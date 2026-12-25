@@ -136,4 +136,6 @@ data/         Bangladesh districts and upazilas
 
 ## 👨‍💻 Author
 
-**Mohammad Imran Uddin** · GitHub: [@mdimranuddin](https://github.com/mdimranuddin)
+**Mohammad Imran Uddin**                           
+
+🐙 [GitHub](https://github.com/mdimranuddin) · 💼 [LinkedIn](https://www.linkedin.com/in/mohammadimranuddin) · 🌐 [Portfolio](https://mdimranuddin.vercel.app)
